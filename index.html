@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="description"
+ content="Kwanza Radio is a community radio broadcasting news, music and education 24/7.">
+
+<meta name="keywords"
+ content="Radio, Community Radio, Live Radio, Africa Radio, Kwanza Radio">
+
+<meta name="author" content="Kwanza Radio">
+
+<meta property="og:title" content="Kwanza Radio">
+<meta property="og:description" content="Listen live to Kwanza Radio anytime, anywhere">
+<meta property="og:type" content="website">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kwanza Radio | Home</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- Custom animation -->
+  <style>
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<!-- Floating Radio Player -->
+<div id="radioPlayer"
+ class="fixed bottom-16 right-4 bg-red-600 p-4 rounded-full shadow-lg cursor-pointer animate-bounce">
+  <i class='bx bx-play text-2xl'></i>
+</div>
+
+<audio id="radioAudio">
+  <source src="https://your-stream-link-here" type="audio/mpeg">
+</audio>
+
+<script>
+  const player = document.getElementById("radioPlayer");
+  const audio = document.getElementById("radioAudio");
+  let playing = false;
+
+  player.addEventListener("click", () => {
+    if (!playing) {
+      audio.play();
+      player.innerHTML = "<i class='bx bx-pause text-2xl'></i>";
+    } else {
+      audio.pause();
+      player.innerHTML = "<i class='bx bx-play text-2xl'></i>";
+    }
+    playing = !playing;
+  });
+</script>
+<body class="bg-gray-950 text-white font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-red-700 to-orange-600 p-6 text-center">
+    <h1 class="text-3xl font-bold">KWANZA RADIO</h1>
+    <p class="text-sm mt-1">Voice of the Community</p>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="fade-in px-6 py-12 text-center">
+    <h2 class="text-4xl font-bold mb-4">Live Radio Broadcasting</h2>
+    <p class="text-gray-300 mb-6">
+      Stay connected with news, music, and community programs.
+    </p>
+
+    <!-- AUDIO PLAYER -->
+    <div class="bg-gray-900 rounded-2xl p-6 max-w-md mx-auto shadow-lg">
+      <p class="mb-3 font-semibold">🎧 Listen Live</p>
+      <audio controls class="w-full">
+        <source src="https://your-streaming-link-here" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- PROGRAM HIGHLIGHTS -->
+  <section class="px-6 py-10 bg-gray-900">
+    <h3 class="text-2xl font-bold text-center mb-8">Popular Programs</h3>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-gray-800 p-5 rounded-xl hover:scale-105 transition">
+        <h4 class="font-bold">Morning Show</h4>
+        <p class="text-sm text-gray-400">06:00 - 09:00</p>
+      </div>
+
+      <div class="bg-gray-800 p-5 rounded-xl hover:scale-105 transition">
+        <h4 class="font-bold">Community Talk</h4>
+        <p class="text-sm text-gray-400">12:00 - 14:00</p>
+      </div>
+
+      <div class="bg-gray-800 p-5 rounded-xl hover:scale-105 transition">
+        <h4 class="font-bold">Music Night</h4>
+        <p class="text-sm text-gray-400">18:00 - 22:00</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-950 text-center text-sm py-6 text-gray-500">
+    © 2026 Kwanza Radio — All Rights Reserved
+  </footer>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 flex justify-around py-3 text-xl">
+    <a href="index.html" class="text-red-500"><i class='bx bx-home'></i></a>
+    <a href="programs.html"><i class='bx bx-calendar'></i></a>
+    <a href="live.html"><i class='bx bx-radio'></i></a>
+    <a href="contact.html"><i class='bx bx-envelope'></i></a>
+  </nav>
+<footer class="bg-gray-900 text-gray-400 text-center py-8 mt-16">
+  <h3 class="text-white font-bold text-lg">Kwanza Radio</h3>
+  <p class="text-sm mt-2">Broadcasting community voices 24/7</p>
+  
+  <div class="flex justify-center gap-6 text-2xl mt-4">
+    <a href="#" class="hover:text-white"><i class='bx bxl-facebook'></i></a>
+    <a href="#" class="hover:text-white"><i class='bx bxl-twitter'></i></a>
+    <a href="#" class="hover:text-white"><i class='bx bxl-youtube'></i></a>
+  </div>
+  
+  <p class="text-xs mt-4">
+    © 2026 Kwanza Radio — All Rights Reserved
+  </p>
+</footer>
+</body>
+</html>
